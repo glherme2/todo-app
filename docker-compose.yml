@@ -1,0 +1,59 @@
+# Docker Compose Configuration for MongoDB
+# 
+# This file configures a MongoDB 7.0 container for local development.
+# Data is persisted across container restarts using Docker volumes.
+#
+# Quick Start:
+#   docker compose up -d          # Start MongoDB
+#   docker compose down           # Stop MongoDB
+#   docker compose down -v        # Stop and remove data (WARNING: data loss)
+#
+# Environment Variables (defined in .env file):
+#   MONGODB_PORT        - Port to expose MongoDB (default: 27017)
+#   MONGODB_DATABASE    - Default database name (default: kanban-todo)
+
+services:
+  mongodb:
+    # MongoDB 7.0 official image from Docker Hub
+    # Pinning to specific version for reproducibility
+    image: mongo:7.0
+    
+    # Named container for easier reference in commands
+    container_name: kanban-mongodb
+    
+    # Restart policy: restart on failure, unless manually stopped
+    restart: unless-stopped
+    
+    # Port mapping: host_port:container_port
+    # Uses environment variable with fallback to default 27017
+    ports:
+      - "${MONGODB_PORT:-27017}:27017"
+    
+    # Environment variables passed to container
+    # MONGO_INITDB_DATABASE sets the default database on first startup
+    environment:
+      MONGO_INITDB_DATABASE: ${MONGODB_DATABASE:-kanban-todo}
+    
+    # Volumes for data persistence and initialization
+    # - mongo_data: named Docker volume for MongoDB data files (persisted)
+    # - mongo-init: initialization scripts that run on first container start
+    volumes:
+      - mongo_data:/data/db
+      - ./mongo-init:/docker-entrypoint-initdb.d:ro
+    
+    # Health check to verify MongoDB is ready to accept connections
+    # Uses mongosh to ping the admin database
+    # Config: check every 10s, timeout 5s, 5 retries, 40s startup grace period
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+# Named Docker volume for MongoDB data persistence
+# This volume survives container removal and restarts
+# Data is stored in Docker's volume management (not a bind mount)
+volumes:
+  mongo_data:
+    driver: local
