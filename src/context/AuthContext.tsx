@@ -1,6 +1,6 @@
 'use client'
 
-import React, { createContext, useContext, useState, useCallback } from 'react'
+import React, { createContext, useContext, useState, useCallback, useEffect } from 'react'
 
 interface User {
   id: string
@@ -26,9 +26,44 @@ const AuthContext = createContext<AuthContextType | null>(null)
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<AuthState>({
     user: null,
-    isLoading: false,
+    isLoading: true, // Start with loading true to check existing session
     error: null,
   })
+
+  // Check for existing session on app start
+  useEffect(() => {
+    const checkSession = async () => {
+      try {
+        const response = await fetch('/api/auth/me', {
+          method: 'GET',
+          credentials: 'include',
+        })
+
+        if (response.ok) {
+          const data = await response.json()
+          setState({
+            user: data.data.user,
+            isLoading: false,
+            error: null,
+          })
+        } else {
+          setState({
+            user: null,
+            isLoading: false,
+            error: null,
+          })
+        }
+      } catch (error) {
+        setState({
+          user: null,
+          isLoading: false,
+          error: null,
+        })
+      }
+    }
+
+    checkSession()
+  }, [])
 
   const login = useCallback(async (email: string, password: string) => {
     setState((prev) => ({ ...prev, isLoading: true, error: null }))

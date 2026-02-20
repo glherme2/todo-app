@@ -97,34 +97,34 @@
 
 ### Models
 
-- [ ] T023 [P] [US1] Create Project Mongoose model in src/models/Project.ts with name, description, userId fields
+- [X] T023 [P] [US1] Create Project Mongoose model in src/models/Project.ts with name, description, userId fields
 
 ### API Routes
 
-- [ ] T024 [US1] Implement GET /api/projects route in src/app/api/projects/route.ts (list user's projects)
-- [ ] T025 [US1] Implement POST /api/projects route in src/app/api/projects/route.ts (create project)
-- [ ] T026 [US1] Implement GET /api/projects/[id]/route.ts (get single project)
-- [ ] T027 [US1] Implement PUT /api/projects/[id]/route.ts (update project)
-- [ ] T028 [US1] Implement DELETE /api/projects/[id]/route.ts (delete project with cascade)
+- [X] T024 [US1] Implement GET /api/projects route in src/app/api/projects/route.ts (list user's projects)
+- [X] T025 [US1] Implement POST /api/projects route in src/app/api/projects/route.ts (create project)
+- [X] T026 [US1] Implement GET /api/projects/[id]/route.ts (get single project)
+- [X] T027 [US1] Implement PUT /api/projects/[id]/route.ts (update project)
+- [X] T028 [US1] Implement DELETE /api/projects/[id]/route.ts (delete project with cascade)
 
 ### Context & State
 
-- [ ] T029 [US1] Create ProjectContext in src/context/ProjectContext.tsx with CRUD operations
-- [ ] T030 [US1] Create useProjects hook in src/hooks/useProjects.ts
+- [X] T029 [US1] Create ProjectContext in src/context/ProjectContext.tsx with CRUD operations
+- [X] T030 [US1] Create useProjects hook in src/hooks/useProjects.ts
 
 ### Components
 
-- [ ] T031 [P] [US1] Create Sidebar component in src/components/layout/Sidebar.tsx with project list
-- [ ] T032 [P] [US1] Create ProjectList component in src/components/layout/ProjectList.tsx
+- [X] T031 [P] [US1] Create Sidebar component in src/components/layout/Sidebar.tsx with project list
+- [X] T032 [P] [US1] Create ProjectList component in src/components/layout/ProjectList.tsx
 - [ ] T033 [P] [US1] Create ProjectCard component in src/components/layout/ProjectCard.tsx
-- [ ] T034 [P] [US1] Create CreateProjectModal component in src/components/layout/CreateProjectModal.tsx
-- [ ] T035 [P] [US1] Create Header component in src/components/layout/Header.tsx with logout button
+- [X] T034 [P] [US1] Create CreateProjectModal component in src/components/layout/CreateProjectModal.tsx
+- [X] T035 [P] [US1] Create Header component in src/components/layout/Header.tsx with logout button
 
 ### Pages
 
-- [ ] T036 [US1] Create main layout with Sidebar in src/app/layout.tsx (update existing)
-- [ ] T037 [US1] Create projects page in src/app/projects/page.tsx (redirects to first project)
-- [ ] T038 [US1] Create project detail page in src/app/projects/[id]/page.tsx
+- [X] T036 [US1] Create main layout with Sidebar in src/app/layout.tsx (update existing)
+- [X] T037 [US1] Create projects page in src/app/projects/page.tsx (redirects to first project)
+- [X] T038 [US1] Create project detail page in src/app/projects/[id]/page.tsx
 
 **Checkpoint**: User Story 1 (Projects) complete - users can create, view, switch, edit, delete projects.
 
@@ -138,34 +138,34 @@
 
 ### Models
 
-- [ ] T039 [P] [US2] Create Task Mongoose model in src/models/Task.ts with title, description, status, priority, projectId fields
+- [X] T039 [P] [US2] Create Task Mongoose model in src/models/Task.ts with title, description, status, priority, projectId fields
 
 ### API Routes
 
-- [ ] T040 [US2] Implement GET /api/tasks/route.ts with filtering (projectId, status, priority)
-- [ ] T041 [US2] Implement POST /api/tasks/route.ts (create task)
-- [ ] T042 [US2] Implement PUT /api/tasks/[id]/route.ts (update task including status changes)
-- [ ] T043 [US2] Implement DELETE /api/tasks/[id]/route.ts (delete task)
+- [X] T040 [US2] Implement GET /api/tasks/route.ts with filtering (projectId, status, priority)
+- [X] T041 [US2] Implement POST /api/tasks/route.ts (create task)
+- [X] T042 [US2] Implement PUT /api/tasks/[id]/route.ts (update task including status changes)
+- [X] T043 [US2] Implement DELETE /api/tasks/[id]/route.ts (delete task)
 
 ### Context & State
 
-- [ ] T044 [US2] Create TaskContext in src/context/TaskContext.tsx with task operations
-- [ ] T045 [US2] Create useTasks hook in src/hooks/useTasks.ts
+- [X] T044 [US2] Create TaskContext in src/context/TaskContext.tsx with task operations
+- [X] T045 [US2] Create useTasks hook in src/hooks/useTasks.ts
 
 ### Components
 
-- [ ] T046 [P] [US2] Create KanbanBoard component in src/components/kanban/KanbanBoard.tsx
-- [ ] T047 [P] [US2] Create KanbanColumn component in src/components/kanban/KanbanColumn.tsx
-- [ ] T048 [P] [US2] Create KanbanTask component in src/components/kanban/KanbanTask.tsx with HTML5 drag-and-drop
-- [ ] T049 [P] [US2] Create AddTaskModal component in src/components/kanban/AddTaskModal.tsx
-- [ ] T050 [P] [US2] Create EditTaskModal component in src/components/kanban/EditTaskModal.tsx
-- [ ] T051 [P] [US2] Create DeleteConfirmationModal component in src/components/ui/DeleteConfirmationModal.tsx (reusable)
+- [X] T046 [P] [US2] Create KanbanBoard component in src/components/kanban/KanbanBoard.tsx
+- [X] T047 [P] [US2] Create KanbanColumn component in src/components/kanban/KanbanColumn.tsx
+- [X] T048 [P] [US2] Create KanbanTask component in src/components/kanban/KanbanTask.tsx with HTML5 drag-and-drop
+- [X] T049 [P] [US2] Create AddTaskModal component in src/components/kanban/AddTaskModal.tsx
+- [X] T050 [P] [US2] Create EditTaskModal component in src/components/kanban/EditTaskModal.tsx
+- [X] T051 [P] [US2] Create DeleteConfirmationModal component in src/components/ui/DeleteConfirmationModal.tsx (reusable)
 
 ### Integration
 
-- [ ] T052 [US2] Integrate KanbanBoard into project detail page src/app/projects/[id]/page.tsx
-- [ ] T053 [US2] Implement drag-and-drop handlers for moving tasks between columns
-- [ ] T054 [US2] Add task count display per column in KanbanColumn
+- [X] T052 [US2] Integrate KanbanBoard into project detail page src/app/projects/[id]/page.tsx
+- [X] T053 [US2] Implement drag-and-drop handlers for moving tasks between columns
+- [X] T054 [US2] Add task count display per column in KanbanColumn
 
 **Checkpoint**: User Story 2 (Tasks/Kanban) complete - full Kanban board functionality working.
 
@@ -234,11 +234,11 @@
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T073 [P] Responsive design audit - verify mobile (320px), tablet (768px), desktop (1920px) layouts
-- [ ] T074 [P] Add loading states and skeletons for all async operations
-- [ ] T075 Add error boundaries for graceful error handling
+- [X] T073 [P] Responsive design audit - verify mobile (320px), tablet (768px), desktop (1920px) layouts
+- [X] T074 [P] Add loading states and skeletons for all async operations
+- [X] T075 Add error boundaries for graceful error handling
 - [ ] T076 [P] Implement form validation with user-friendly error messages
-- [ ] T077 [P] Add empty states for projects list and task columns
+- [X] T077 [P] Add empty states for projects list and task columns
 - [ ] T078 Optimize MongoDB indexes and query performance
 - [ ] T079 Security audit - verify auth on all protected routes, data isolation
 - [ ] T080 Manual QA checklist verification (see quickstart.md)

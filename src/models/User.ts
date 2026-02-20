@@ -35,6 +35,6 @@ const UserSchema = new mongoose.Schema<IUser>(
   }
 )
 
-UserSchema.index({ email: 1 })
+// No need for additional index since unique: true already creates one
 
 export default mongoose.models.User || mongoose.model<IUser>('User', UserSchema)

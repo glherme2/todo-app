@@ -21,19 +21,30 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
-      <div className="w-full max-w-md space-y-6">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 dark:bg-gray-900 px-4 py-8">
+      <div className="w-full max-w-md space-y-8">
+        {/* Header */}
         <div className="text-center">
-          <h1 className="text-3xl font-bold">Kanban Todo</h1>
-          <p className="mt-2 text-muted-foreground">Sign in to your account</p>
+          <div className="text-4xl mb-4">📋</div>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Kanban Todo</h1>
+          <p className="mt-2 text-gray-600 dark:text-gray-400">Sign in to your account</p>
         </div>
+        
+        {/* Login Form */}
         <LoginForm onSuccess={handleSuccess} />
-        <p className="text-center text-sm text-muted-foreground">
-          Don&apos;t have an account?{' '}
-          <Link href="/register" className="text-primary hover:underline">
-            Register
-          </Link>
-        </p>
+        
+        {/* Register Link */}
+        <div className="text-center">
+          <p className="text-sm text-gray-600 dark:text-gray-400">
+            Don&apos;t have an account?{' '}
+            <Link 
+              href="/register" 
+              className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium hover:underline"
+            >
+              Create one here
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   )
